@@ -9,6 +9,7 @@ require('dotenv').config();
 
 const recipeRoutes = require('./routes/recipeRoutes'); 
 const pantryRoutes = require('./routes/pantryRoutes');
+const recipeSubmissionRoutes = require('./routes/recipeSubmissionRoutes');
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use(express.json());
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/recipes', recipeRoutes);
 app.use('/api/pantry', pantryRoutes);
+app.use('/api/submissions', recipeSubmissionRoutes);
 
 
 app.get('/', (req, res) => {

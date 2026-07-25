@@ -5,6 +5,10 @@ import Login from './components/Login';
 import Pantry from './components/Pantry';
 import RecipeDetails from './components/RecipeDetails';
 
+// 💡 NEW IMPORTS FOR SUBMISSION PIPELINE
+import UserRecipeSubmit from './components/UserRecipeSubmit';
+import AdminApprovalQueue from './components/AdminApprovalQueue';
+
 // APPLICATION STYLE DECK IMPORT INDEX
 import './App.css';
 import './components/RecipeCard.css';
@@ -16,7 +20,7 @@ function App() {
   const [recipes, setRecipes] = useState([]);
   const [allRecipes, setAllRecipes] = useState([]); // Master copy of all recipes
   const [loading, setLoading] = useState(true);
-  const [currentView, setCurrentView] = useState('home'); // Page state router
+  const [currentView, setCurrentView] = useState('home'); // Page state router ('home', 'pantry', 'recipe-details', 'submit-recipe', 'admin-approvals')
   const [selectedRecipe, setSelectedRecipe] = useState(null); // Active single card detail pointer
 
   // Recipe Creation Form Input Fields States
@@ -147,6 +151,8 @@ function App() {
     );
   }
 
+  const isAdmin = user?.role === 'admin' || user?.user?.role === 'admin';
+
   // INTERCEPT ROUTE A: Pass update callback prop into the virtual pantry screen asset controller
   if (currentView === 'pantry') {
     return (
@@ -156,16 +162,14 @@ function App() {
           user={user} 
           onBackToHome={() => {
             setCurrentView('home');
-            fetchRecipesAndCrossMatch(); //RECALCULATES ON RETURN
+            fetchRecipesAndCrossMatch(); // RECALCULATES ON RETURN
           }} 
         />
       </div>
     );
   }
 
-  const isAdmin = user?.role === 'admin' || user?.user?.role === 'admin';
-
-  // INTERCEPT ROUTE B: Read full preparation details layer track
+  // 💡 INTERCEPT ROUTE B: Read full preparation details layer track
   if (currentView === 'recipe-details' && selectedRecipe) {
     return (
       <div className="App-container">
@@ -180,6 +184,44 @@ function App() {
           }} 
           onDelete={handleDeleteRecipe}
         />
+      </div>
+    );
+  }
+
+  // 💡 INTERCEPT ROUTE C: User Recipe Submission Form
+  if (currentView === 'submit-recipe') {
+    return (
+      <div className="App-container">
+        <Navbar user={user} onLogout={handleLogout} />
+        <div style={{ padding: '20px' }}>
+          <button 
+            className="auth-action-btn" 
+            style={{ marginBottom: '20px' }}
+            onClick={() => setCurrentView('home')}
+          >
+            ← Back to Home
+          </button>
+          <UserRecipeSubmit currentUser={user} />
+        </div>
+      </div>
+    );
+  }
+
+  // 💡 INTERCEPT ROUTE D: Admin Recipe Approval Queue
+  if (currentView === 'admin-approvals') {
+    return (
+      <div className="App-container">
+        <Navbar user={user} onLogout={handleLogout} />
+        <div style={{ padding: '20px' }}>
+          <button 
+            className="auth-action-btn" 
+            style={{ marginBottom: '20px' }}
+            onClick={() => setCurrentView('home')}
+          >
+            ← Back to Home
+          </button>
+          <AdminApprovalQueue />
+        </div>
       </div>
     );
   }
@@ -214,19 +256,41 @@ function App() {
           
           {/* Aligned Header Panel Block */}
           <div className="pantry-card-centered">
-            <div className="pantry-card-header-flex" style={{ marginBottom: 0 }}>
+            <div className="pantry-card-header-flex" style={{ marginBottom: 0, gap: '10px', flexWrap: 'wrap' }}>
               <div>
                 <h2>🍳 Live Kitchen Pantry Matcher</h2>
                 <p style={{ margin: '4px 0 0 0', fontSize: '0.88rem', color: '#64748b', fontWeight: '500' }}>
                   Auto-matching recipes running directly on your live ledger ingredients array.
                 </p>
               </div>
-              <button 
-                className="auth-action-btn" 
-                onClick={() => setCurrentView('pantry')}
-              >
-                ✨ Setup My Kitchen Pantry
-              </button>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <button 
+                  className="auth-action-btn" 
+                  onClick={() => setCurrentView('pantry')}
+                >
+                  ✨ Setup My Kitchen Pantry
+                </button>
+
+                {/* 💡 USER ACTION: Add My Recipe Button */}
+                <button 
+                  className="auth-action-btn" 
+                  style={{ backgroundColor: '#10b981' }}
+                  onClick={() => setCurrentView('submit-recipe')}
+                >
+                  ➕ Add My Recipe
+                </button>
+
+                {/* 💡 ADMIN ACTION: View Approval Queue Button */}
+                {isAdmin && (
+                  <button 
+                    className="auth-action-btn" 
+                    style={{ backgroundColor: '#8b5cf6' }}
+                    onClick={() => setCurrentView('admin-approvals')}
+                  >
+                    🛡️ Admin Approvals
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
@@ -237,14 +301,14 @@ function App() {
             </div>
           ) : (
             <div className="user-notice-info" style={{ backgroundColor: '#fff9e6', color: '#b7791f', borderLeft: '4px solid #f6ad55' }}>
-              💡 Standard Account access active. Recipe creation is restricted to Administrative profiles.
+              💡 Standard Account access active. Submit recipes via the "Add My Recipe" button above for administrative review.
             </div>
           )}
 
           {/* ADMIN RECIPE CONTRIBUTIONS INPUT FORM BLOCK */}
           {isAdmin && (
             <section className="form-section" style={{ margin: 0, maxWidth: '100%' }}>
-              <h2>✍️ Contribute New Sri Lankan Culinary Masterpiece</h2>
+              <h2>✍️ Contribute New Sri Lankan Culinary Masterpiece (Instant Publish)</h2>
               <form onSubmit={handleAddRecipe} className="recipe-form">
                 <div className="recipe-form-row-grid">
                   <input 
