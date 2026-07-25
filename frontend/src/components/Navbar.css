@@ -1,0 +1,55 @@
+/* ==========================================================================
+   MODULAR STYLES: DYNAMIC NAVIGATION BAR (REFACTORED LIGHT VARIANT)
+   ========================================================================== */
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff; 
+  padding: 16px 40px;
+  box-shadow: 0 4px 20px rgba(187, 154, 247, 0.08); 
+  border-bottom: 1px solid rgba(187, 154, 247, 0.12);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-logo h1 {
+  font-size: 1.6rem;
+  margin: 0;
+  color: #7d5fff; 
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.user-badge-zone {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #16161e;
+  font-weight: 500;
+}
+
+.user-badge-zone strong {
+  color: #7d5fff;
+}
+
+.logout-btn {
+  background-color: transparent;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s ease-in-out;
+}
+
+.logout-btn:hover {
+  background-color: var(--color-error);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(247, 118, 142, 0.25);
+}

@@ -1,0 +1,173 @@
+/* ==========================================================================
+   MODULAR HOME DASHBOARD WORKSPACE GRAPHIC ENGINE
+   ========================================================================== */
+
+.dashboard-main-content {
+  display: grid !important;
+  grid-template-columns: 340px 1fr !important;
+  gap: 40px !important;
+  max-width: 1440px;
+  margin: 40px auto !important;
+  padding: 0 40px !important;
+  align-items: start !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-main-content {
+    grid-template-columns: 1fr !important;
+    gap: 30px !important;
+    padding: 0 24px !important;
+    margin: 24px auto !important;
+  }
+}
+
+/* LEFT SIDEBAR HOUSING EMBED */
+.hero-branding-left-panel {
+  background: var(--color-surface, #ffffff) !important;
+  border-radius: var(--radius-lg, 16px) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid #e2e8f0 !important;
+  position: sticky !important;
+  top: 90px !important;
+}
+
+.dashboard-hero-image-wrapper {
+  position: relative !important;
+  width: 100% !important;
+  height: 200px !important;
+}
+
+.dashboard-hero-banner {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.hero-image-overlay-text {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0) 100%) !important;
+  padding: 20px !important;
+}
+
+.hero-image-overlay-text h2 {
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  margin: 0 0 2px 0 !important;
+  letter-spacing: -0.3px !important;
+}
+
+.hero-image-overlay-text p {
+  font-size: 0.8rem !important;
+  color: #94a3b8 !important;
+  margin: 0 !important;
+}
+
+.branding-panel-body {
+  padding: 24px !important;
+  text-align: left !important;
+}
+
+.branding-panel-body h4 {
+  margin: 0 0 8px 0 !important;
+  font-size: 0.85rem !important;
+  color: var(--color-primary, #6366f1) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.8px !important;
+  font-weight: 700 !important;
+}
+
+.branding-panel-body p {
+  font-size: 0.88rem !important;
+  color: var(--color-text-muted, #64748b) !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+
+/* RIGHT CORE PANEL HOUSING WORKSPACE */
+.workspace-right-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 24px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.pantry-card-centered {
+  background: var(--color-surface, #ffffff) !important;
+  padding: 28px 32px !important;
+  border-radius: var(--radius-lg, 16px) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid #e2e8f0 !important;
+  box-sizing: border-box !important;
+}
+
+.pantry-card-header-flex {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  text-align: left !important;
+  gap: 20px !important;
+}
+
+@media (max-width: 650px) {
+  .pantry-card-header-flex {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+}
+
+.pantry-card-centered h2 {
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  color: var(--color-text-main, #0f172a) !important;
+  margin: 0 !important;
+  letter-spacing: -0.4px !important;
+  white-space: nowrap !important;
+}
+
+/* HIGH-CONTRAST SAAS EYE-CATCHING PILL BUTTON OVERRIDE */
+.auth-action-btn {
+  background: linear-gradient(135deg, var(--color-primary, #6366f1) 0%, var(--color-accent, #8b5cf6) 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 12px 24px !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius-md, 12px) !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.auth-action-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4) !important;
+  filter: brightness(1.05) !important;
+}
+
+.auth-action-btn:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.2) !important;
+}
+
+.user-notice-info {
+  background-color: #fffbeb !important;
+  color: #b45309 !important;
+  border: 1px solid #fef3c7 !important;
+  padding: 14px 18px !important;
+  border-radius: var(--radius-md, 12px) !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+}

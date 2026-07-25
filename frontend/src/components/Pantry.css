@@ -1,0 +1,220 @@
+/* ==========================================================================
+   MODULAR STYLES: DYNAMIC PERSONAL USER PANTRY MANAGEMENT HUB
+   ========================================================================== */
+
+.pantry-page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.pantry-nav-header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.pantry-back-btn {
+  background-color: #ffffff;
+  color: #414868;
+  border: 1px solid #dddddd;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pantry-back-btn:hover {
+  border-color: #bb9af7;
+  color: #7d5fff;
+  box-shadow: 0 4px 12px rgba(187, 154, 247, 0.15);
+}
+
+.pantry-header-titles h1 {
+  margin: 0 0 4px 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #16161e;
+}
+
+.pantry-header-titles p {
+  margin: 0;
+  color: #566573;
+}
+
+/* CONTAINER MAIN SPLIT GRID */
+.pantry-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 35px;
+}
+
+.pantry-form-card, .pantry-list-display {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(187, 154, 247, 0.12);
+  text-align: left;
+}
+
+.pantry-form-card h3, .pantry-list-display h3 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #16161e;
+}
+
+/* FORM ELEMENTS */
+.pantry-input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-field-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #414868;
+}
+
+.input-field-group input {
+  padding: 14px;
+  background-color: #fcfcfd;
+  border: 1px solid #dddddd;
+  color: #16161e;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.input-field-group input:focus {
+  border-color: #bb9af7;
+  box-shadow: 0 0 0 3px rgba(187, 154, 247, 0.25);
+}
+
+.pantry-submit-btn {
+  background: linear-gradient(135deg, #bb9af7 0%, #9d7cd8 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(187, 154, 247, 0.3);
+  margin-top: 10px;
+}
+
+/* REPAIR SHELF RECORD ROWS */
+.pantry-items-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pantry-item-row-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #fafbfc;
+  border: 1px solid #f0f0f4;
+  border-radius: 12px;
+  transition: transform 0.2s;
+}
+
+.pantry-item-row-card:hover {
+  transform: translateX(2px);
+  border-color: rgba(187, 154, 247, 0.25);
+}
+
+.item-info-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.item-avatar-icon {
+  font-size: 1.5rem;
+}
+
+.item-details-text h4 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+  color: #16161e;
+  font-weight: 700;
+}
+
+.quantity-badge-readout {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #7d5fff;
+  background-color: #f1ecfe;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ACTIONS INLINE */
+.item-action-buttons-group {
+  display: flex;
+  gap: 10px;
+}
+
+.item-row-edit-btn, .item-row-delete-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s;
+}
+
+.item-row-edit-btn { background-color: #e4e4e9; color: #414868; }
+.item-row-delete-btn { background-color: rgba(247, 118, 142, 0.1); color: var(--color-error); }
+.item-row-delete-btn:hover { background-color: var(--color-error); color: white; }
+
+.inline-edit-capsule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.inline-edit-capsule input {
+  padding: 4px 8px;
+  width: 80px;
+  border-radius: 6px;
+  border: 1px solid #bb9af7;
+  outline: none;
+}
+
+.confirm-edit-btn { background-color: #bb9af7; color: white; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.cancel-edit-btn { background-color: #e4e4e9; color: #414868; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+
+.empty-pantry-state {
+  padding: 40px;
+  text-align: center;
+  color: #7f8c8d;
+  background-color: #fafbfc;
+  border-radius: 12px;
+  border: 1px dashed #dddddd;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
